@@ -42,6 +42,12 @@ project:
     children:
     - file: projects/stock-candles-classification.ipynb
       title: Stock Candlestick Classification
+    - file: labs/hyperparameters-exercise.ipynb
+      title: 'Lab Exercise 2: Hyperparameters'
+  - file: blog.md
+    children:
+    - file: blog/dropout-vs-weight-decay.md
+      title: Dropout or Weight Decay?
 site:
   template: book-theme
   title: Renzo Alasan | Data Science Portfolio
