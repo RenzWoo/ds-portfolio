@@ -5,9 +5,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-env:
-  BASE_URL: /${{ github.event.repository.name }}
-
 permissions:
   contents: read
   pages: write
@@ -25,15 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install MyST Markdown
-        run: npm install -g mystmd
-      - name: Build site (notebooks are shown as saved, not re-run)
-        run: myst build --html
-      - name: Force dark mode on every page
-        run: find _build/html -name '*.html' -exec sed -i 's|<html lang="en" class=""|<html lang="en" class="dark"|' {} +
+      - name: Prepare static portfolio build
+        run: |
+          mkdir -p _build/html
+          cp index.html _build/html/index.html
+          if [ -d "images" ]; then cp -r images _build/html/; fi
+          if [ -d "assets" ]; then cp -r assets _build/html/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
