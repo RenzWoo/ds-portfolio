@@ -7,7 +7,9 @@
     "location": "Quezon City, Philippines",
     "github": "https://github.com/RenzWoo",
     "email": "alasan.renzo123@gmail.com",
-    "habit": "Push at least one commit every day. Debugs at 4 AM."
+    "habit": "Push at least one commit every day. Debugs at 4 AM.",
+    "species": "I am human",
+    "type": "type o"
   },
   "qa_pairs": [
     {
@@ -45,6 +47,14 @@
     {
       "pattern": "(special skill|best skill|)",
       "response": "Building ideas to life."
+    },
+    {
+      "pattern": "(bible verse|life verse|personal verse)",
+      "response": "Philippians 4:6-7."
+    },
+    {
+      "pattern": "(religion|christian|Jesus)",
+      "response": "I believe in Jesus Christ."
     },
     {
       "pattern": "(girlfriend|gf)",
