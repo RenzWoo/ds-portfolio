@@ -2057,6 +2057,7 @@ const tryPlay=async()=>{
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.5;bins=new Uint8Array(an.frequencyBinCount);ctx.createMediaElementSource(song).connect(an);an.connect(ctx.destination)}
     await ctx.resume();
     await song.play();
+    if(!calm)requestAnimationFrame(frame);
   }catch(e){}
   ['pointerdown','touchstart','scroll','keydown','click'].forEach(ev=>removeEventListener(ev,tryPlay));
 };
