@@ -7,16 +7,16 @@
     "location": "Quezon City, Philippines",
     "github": "https://github.com/RenzWoo",
     "email": "alasan.renzo123@gmail.com",
-    "habit": "Push at least one commit every day. Debugging at 3 AM."
+    "habit": "Push at least one commit every day. Debugs at 4 AM."
   },
   "qa_pairs": [
     {
       "pattern": "^(hi+|hello|hey|yo|kumusta|good (morning|afternoon|evening))\\b",
-      "response": "Hey."
+      "response": "Yo."
     },
     {
       "pattern": "how are (you|u)",
-      "response": "Good. You?"
+      "response": "Good."
     },
     {
       "pattern": "(your name|who are (you|u)|introduce|about (you|yourself|renzo))",
@@ -41,6 +41,14 @@
     {
       "pattern": "(skill|tool|stack|good at|know)",
       "response": "ML, data pipelines, PyTorch, scikit-learn, and RAG systems."
+    },
+    {
+      "pattern": "(special skill|best skill|)",
+      "response": "Building ideas to life."
+    },
+    {
+      "pattern": "(girlfriend|gf)",
+      "response": "None."
     },
     {
       "pattern": "(interest|passion|enjoy|like doing|focus)",
