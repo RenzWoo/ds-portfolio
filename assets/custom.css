@@ -191,6 +191,34 @@ article .toc-container, article nav.toc, article .myst-toc { font-size: .95rem; 
   .bento-card:hover { transform: none; }
 }
 
+/* ---- Footer Pagination Links (Previous / Next) ---------------------------- */
+.myst-footer-links {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  margin-top: 3rem !important;
+  padding-top: 1.5rem !important;
+  border-top: 1px solid var(--line) !important;
+  width: 100% !important;
+  clear: both !important;
+}
+.myst-footer-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .5rem !important;
+  color: var(--link) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+.myst-footer-links a:hover {
+  text-decoration: underline !important;
+}
+.myst-footer-links a:last-child {
+  margin-left: auto !important;
+}
+
 /* ---- Hero layout with round profile photo ---------------------------------- */
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 4vw, 2.5rem); }
 .hero-text { min-width: 0; }

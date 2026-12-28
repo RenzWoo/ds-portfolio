@@ -2031,7 +2031,7 @@ addEventListener('hashchange',show);show()})()</script><script>document.getEleme
 [/(intern|hire|hiring|available|collab)/,"Open to it. Email me."],
 [/(thank|thanks|salamat)/,"No problem."],
 [/(bye|goodbye|see you)/,"See ya."]];
-fetch('ai-persona.json').then(r=>r.json()).then(data=>{if(data&&data.qa_pairs){A=data.qa_pairs.map(p=>[new RegExp(p.pattern,'i'),p.response])}}).catch(e=>{});
+fetch('ai-persona.json?v=' + Date.now()).then(r=>r.json()).then(data=>{if(data&&data.qa_pairs){A=data.qa_pairs.map(p=>[new RegExp(p.pattern,'i'),p.response])}}).catch(e=>{});
 let t,gone;const say=(text,q)=>{clearTimeout(gone);gone=setTimeout(()=>bubble.hidden=true,10000);bubble.hidden=false;bubble.replaceChildren(document.createTextNode(text));if(q){const a=document.createElement('a');a.href='#search='+encodeURIComponent(q);a.textContent='See matching projects →';bubble.append(a)}};
 ask.addEventListener('submit',e=>{e.preventDefault();const raw=aq.value.trim(),q=raw.toLowerCase();if(!q)return;aq.value='';clearTimeout(t);clearTimeout(gone);bubble.hidden=false;bubble.textContent='…';
 t=setTimeout(()=>{if(/(project|built|build|made|work on)/.test(q)){const generic=/^(what|show|list)?[\s\w]{0,20}projects?( (have|did) (you|u) (done|made|built))?\??$/.test(q);
