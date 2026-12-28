@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "name": "Renzo Alasan",
+    "role": "Data Science Student & Developer",
+    "school": "University of Science and Technology of Southern Philippines (USTP)",
+    "degree": "BS Data Science",
+    "location": "Quezon City, Philippines",
+    "github": "https://github.com/RenzWoo",
+    "email": "alasan.renzo123@gmail.com",
+    "habit": "Push at least one commit every day. Debugging at 3 AM."
+  },
+  "qa_pairs": [
+    {
+      "pattern": "^(hi+|hello|hey|yo|kumusta|good (morning|afternoon|evening))\\b",
+      "response": "Hey."
+    },
+    {
+      "pattern": "how are (you|u)",
+      "response": "Good. You?"
+    },
+    {
+      "pattern": "(your name|who are (you|u)|introduce|about (you|yourself|renzo))",
+      "response": "Renzo. Data science student."
+    },
+    {
+      "pattern": "(school|universit|college|stud(y|ie|ent)|course|degree|program)",
+      "response": "BS Data Science, USTP."
+    },
+    {
+      "pattern": "(year level|what year|which year)",
+      "response": "BS Data Science student."
+    },
+    {
+      "pattern": "(location|live|based|city|where are (you|u)|(you|u) from)",
+      "response": "Quezon City."
+    },
+    {
+      "pattern": "(language|code in|program in)",
+      "response": "Mostly Python and R."
+    },
+    {
+      "pattern": "(skill|tool|stack|good at|know)",
+      "response": "ML, data pipelines, PyTorch, scikit-learn, and RAG systems."
+    },
+    {
+      "pattern": "(interest|passion|enjoy|like doing|focus)",
+      "response": "Building models. Testing them properly."
+    },
+    {
+      "pattern": "(email|contact|reach|message you)",
+      "response": "alasan.renzo123@gmail.com"
+    },
+    {
+      "pattern": "github|repo",
+      "response": "github.com/RenzWoo"
+    },
+    {
+      "pattern": "(intern|hire|hiring|available|collab)",
+      "response": "Open to it. Email me."
+    },
+    {
+      "pattern": "(thank|thanks|salamat)",
+      "response": "No problem."
+    },
+    {
+      "pattern": "(bye|goodbye|see you)",
+      "response": "See ya."
+    }
+  ]
+}
