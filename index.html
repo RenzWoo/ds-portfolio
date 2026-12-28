@@ -137,7 +137,7 @@ h2[id]{scroll-margin-top:72px}
 #list .shot:has(img):after{content:"";position:absolute;inset:0;background:#3d5f90;mix-blend-mode:color;pointer-events:none}
 @media(min-width:900px) and (max-width:1499px){#menu{left:8px}}
 :root{--beat:0}
-#music{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;border-radius:50%;padding:0;background:var(--panel);color:var(--steel);border:1px solid var(--steel);font-size:1.2rem;box-shadow:0 0 calc(8px + var(--beat)*26px) #7ea2c688}
+#music{position:fixed;right:18px;top:18px;z-index:40;width:48px;height:48px;border-radius:50%;padding:0;background:var(--panel);color:var(--steel);border:1px solid var(--steel);font-size:1.2rem;box-shadow:0 0 calc(8px + var(--beat)*26px) #7ea2c688}
 #glow{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:calc(var(--beat)*.85);background:radial-gradient(55vw 55vh at 80% 10%,#5d8fd04d,transparent 70%),radial-gradient(50vw 55vh at 8% 75%,#6f6fd040,transparent 70%),radial-gradient(40vw 40vh at 45% 30%,#7ea2c62e,transparent 70%)}
 header .me>img{border-color:color-mix(in srgb,#e4f1ff calc(var(--beat)*100%),var(--steel));box-shadow:0 0 0 calc(10px + var(--beat)*5px) #7ea2c62b,0 0 calc(40px + var(--beat)*55px) calc(var(--beat)*10px) #7ea2c699,0 24px 50px #0008}
 </style></head><body><form id="search" role="search"><input type="search" id="sq" placeholder="Search projects…" aria-label="Search projects" autocomplete="off"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><p>Try “forecasting”, “maps in R” or “LLM travel planner”.</p></form><main class="sheet">
@@ -1989,7 +1989,14 @@ if(!scored.length || scored[0].score < 0.2) {
   if(/datab|sql|sqlite|store|stor|base|row|table/i.test(q)) {
     return ['visitor-tracker'];
   }
-  return IX.slice(0,3).map(r=>r.s);
+  if(/forecast|predict|market|forex/i.test(q)) return ['market-direction-ml'];
+  if(/kaggle|dataset|finder/i.test(q)) return ['kaggle-dataset-finder'];
+  if(/coffee|bootstrap|income|farmer/i.test(q)) return ['coffee-bootstrap'];
+  if(/diabetes|map|choropleth|us/i.test(q)) return ['diabetes-3d-map'];
+  if(/volcan|eruption|philippine|death/i.test(q)) return ['volcanic-eruptions'];
+  if(/trip|cdo|itinerary|rag/i.test(q)) return ['smart-trip-cdo'];
+  if(/pytorch|tensor|cnn|backprop|deep|neural|hyperparameter|stock|candlest|dropout/i.test(q)) return ['lab-tasks-3-4', 'lab-task-6', 'stock-candles-classification'];
+  return [];
 }
 const top=scored[0].score*scored[0].cover;return scored.filter(r=>r.score*(r.cover||0.3)>=top*0.2).slice(0,8).map(r=>r.s)}
 function show(){const m=location.hash.match(/^#(tag|search)=(.*)/);if(!m)return;const q=decodeURIComponent(m[2]),find=m[1]==='search',names=find?[q]:q.split('|');
@@ -2041,4 +2048,17 @@ music.onclick=async()=>{if(!song.paused){song.pause();return}
 if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.5;bins=new Uint8Array(an.frequencyBinCount);ctx.createMediaElementSource(song).connect(an);an.connect(ctx.destination)}
 await ctx.resume();await song.play();if(!calm)requestAnimationFrame(frame)};
 const sync=()=>{const on=!song.paused;music.textContent=on?'❚❚':'♫';music.setAttribute('aria-pressed',on);music.setAttribute('aria-label',on?'Pause music':'Play music');if(!on)root.setProperty('--beat',0)};
-song.addEventListener('play',sync);song.addEventListener('pause',sync)})()</script></body></html>
+song.addEventListener('play',sync);song.addEventListener('pause',sync);
+let autoPlayed=false;
+const tryPlay=async()=>{
+  if(autoPlayed || !song.paused) return;
+  autoPlayed=true;
+  try {
+    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.5;bins=new Uint8Array(an.frequencyBinCount);ctx.createMediaElementSource(song).connect(an);an.connect(ctx.destination)}
+    await ctx.resume();
+    await song.play();
+  }catch(e){}
+  ['pointerdown','touchstart','scroll','keydown','click'].forEach(ev=>removeEventListener(ev,tryPlay));
+};
+['pointerdown','touchstart','scroll','keydown','click'].forEach(ev=>addEventListener(ev,tryPlay,{once:true,passive:true}));
+})()</script></body></html>
