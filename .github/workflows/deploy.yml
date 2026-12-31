@@ -27,6 +27,7 @@ jobs:
           mkdir -p _build/html
           cp index.html _build/html/index.html
           cp ai-persona.json _build/html/ai-persona.json
+          cp ai-persona-model.json _build/html/ai-persona-model.json
           if [ -d "images" ]; then cp -r images _build/html/; fi
           if [ -d "assets" ]; then cp -r assets _build/html/; fi
       - uses: actions/configure-pages@v5
