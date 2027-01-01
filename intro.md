@@ -88,6 +88,15 @@ description: Machine learning, statistical inference, data engineering, and visu
 </div>
 <div class="bento-card-footer"><a class="bento-link" href="projects/volcanic-eruptions.ipynb">Case Study &rarr;</a><div class="bento-links"></div></div>
 </div>
+<div class="bento-card">
+<div>
+<div class="bento-card-header"><span class="bento-tag tag-violet">Computer Vision · Global Health</span></div>
+<h3 class="bento-card-title"><a href="projects/e-eye.ipynb">E-EYE Refractive Screening</a></h3>
+<p class="bento-card-body">A Raspberry Pi with one off-axis infrared LED estimates refractive error from a 5-second eye video, fusing a 10-frame CNN with 7 optical features. Tested on 51 real eyes, nothing beat a two-parameter baseline — and the write-up says so.</p>
+<div class="bento-stack"><i class="dot dot-py"></i>TensorFlow/Keras · OpenCV · Raspberry Pi</div>
+</div>
+<div class="bento-card-footer"><a class="bento-link" href="projects/e-eye.ipynb">Case Study &rarr;</a><div class="bento-links"><a class="bento-sublink" href="https://github.com/RenzWoo/eeye" target="_blank" rel="noopener">GitHub &nearr;</a></div></div>
+</div>
 </div>
 
 ## Deep Learning Laboratory Activities
@@ -174,7 +183,7 @@ Grouped by what the projects above actually use. The last group is what I work w
 </div>
 <div class="skill-group">
 <p class="skill-title">Machine learning</p>
-<div class="chips"><span class="chip">scikit-learn</span><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">Optuna</span><span class="chip">PyTorch</span><span class="chip">torchvision</span><span class="chip">sentence-transformers</span></div>
+<div class="chips"><span class="chip">scikit-learn</span><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">Optuna</span><span class="chip">PyTorch</span><span class="chip">torchvision</span><span class="chip">TensorFlow/Keras</span><span class="chip">OpenCV</span><span class="chip">sentence-transformers</span></div>
 </div>
 <div class="skill-group">
 <p class="skill-title">Generative AI</p>

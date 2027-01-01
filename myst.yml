@@ -26,6 +26,8 @@ project:
       title: U.S. Diabetes 3D Choropleth
     - file: projects/volcanic-eruptions.ipynb
       title: Philippine Volcanic Eruptions
+    - file: projects/e-eye.ipynb
+      title: E-EYE Refractive Screening
   - file: laboratory-activities.md
     children:
     - file: labs/lab-task-1.ipynb
