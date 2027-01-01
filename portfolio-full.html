@@ -550,7 +550,7 @@ different things. Dropping them biases the sample toward well-documented, deadli
 <h1>E-EYE: Refractive Error Estimation from Short-Sequence Eccentric Photorefraction</h1>
 <div class="intro">Computer Vision · Global Health · Research Prototype</div>
 <p style="color:var(--mute);font-size:.85rem">Undergraduate research capstone (team of seven) · USTP Department of Data Science · 2026 · <a class="link" href="https://github.com/RenzWoo/eeye" target="_blank" rel="noreferrer">github.com/RenzWoo/eeye</a></p>
-<figure style="margin:16px 0 22px"><img src="images/e-eye-device.png" alt="E-EYE device schematic: an off-axis 850 nm infrared LED and NoIR camera behind a light shield, driven by a Raspberry Pi 4" style="width:100%;border-radius:12px;border:1px solid var(--line)"/><figcaption style="margin-top:8px;color:var(--mute);font-size:.82rem;text-align:center">Device schematic: an off-axis (eccentric) 850 nm infrared LED and a NoIR camera behind a light shield, driven by a Raspberry Pi 4 Model B, at a fixed 225 mm working distance.</figcaption></figure>
+<figure id="e-eye-poster" style="margin:16px 0 26px"><a href="images/e-eye-poster.jpg" target="_blank" rel="noreferrer" title="Open full-size poster"><img src="images/e-eye-poster.jpg" alt="E-EYE project poster" style="width:100%;max-width:680px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)"/></a><figcaption style="margin-top:8px;color:var(--mute);font-size:.82rem;text-align:center">Project poster (click to open full size). The “63% within ±1.00 D” figure is 62.7% rounded; the same poster carries the honest conclusion: “E-EYE is not ready for screening. Next, test a second lighting angle in a larger sample.”</figcaption></figure>
 <h2>Overview</h2>
 <p>E-EYE is a low-cost prototype that estimates a person's refractive error — the eyeglasses-prescription quantity called the <em>spherical equivalent</em> (SE, in diopters) — from a 3–5 second near-infrared video of the eye. The hardware: a Raspberry Pi 4 Model B, a NoIR camera, and a single off-axis 850 nm LED behind a light shield that fixes the working distance at 225 mm. A multimodal regressor fuses a temporal CNN over the 10 clearest frames with an MLP over 7 measured optical features. It was a seven-person undergraduate capstone at the USTP Department of Data Science, aimed at affordable vision screening in low-resource settings (UN SDG 3.8 and 9.5).</p>
 <blockquote><p><strong>The headline finding is a negative result, stated up front: E-EYE is not ready for screening.</strong> Referral specificity is 8% at the |SE| &gt; 0.50 D cutoff, and on 51 real eyes no model is statistically distinguishable from a two-parameter linear baseline. The poster says so itself — everything below shows how we know that.</p></blockquote>
@@ -572,6 +572,7 @@ different things. Dropping them biases the sample toward well-documented, deadli
 </ul>
 <p><strong>Scope.</strong> A single off-axis LED can only see the sphere-equivalent dimension: <strong>no cylinder, no axis</strong>. That is a physics constraint of the optical setup, documented up front.</p>
 <h2>2. Device &amp; Capture Protocol</h2>
+<figure style="margin:16px 0 22px"><img src="images/e-eye-device.png" alt="E-EYE device schematic: an off-axis 850 nm infrared LED and NoIR camera behind a light shield, driven by a Raspberry Pi 4" style="width:100%;border-radius:12px;border:1px solid var(--line)"/><figcaption style="margin-top:8px;color:var(--mute);font-size:.82rem;text-align:center">Device schematic: an off-axis (eccentric) 850 nm infrared LED and a NoIR camera behind a light shield, driven by a Raspberry Pi 4 Model B, at a fixed 225 mm working distance.</figcaption></figure>
 <ol>
 <li><strong>Capture</strong> — an 850 nm near-infrared LED is mounted off-axis (eccentric) relative to a NoIR camera, behind a light shield. The eye is positioned at a fixed working distance of 225 mm, and a Raspberry Pi 4 Model B records a 3–5 s video.</li>
 <li><strong>Frame selection</strong> — the 10 clearest frames are kept from the video.</li>
@@ -688,9 +689,7 @@ different things. Dropping them biases the sample toward well-documented, deadli
 <li>Re-test on a <strong>larger, multi-site sample</strong> with an a-priori power calculation for the ±0.50 D margin.</li>
 <li>Tighten the simulator-to-real feature match before any further training on simulation.</li>
 </ul>
-<h2 id="e-eye-poster">9. Poster</h2>
-<figure style="margin:16px 0 22px"><a href="images/e-eye-poster.jpg" target="_blank" rel="noreferrer" title="Open full-size poster"><img src="images/e-eye-poster.jpg" alt="E-EYE project poster" style="width:100%;max-width:680px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)"/></a><figcaption style="margin-top:8px;color:var(--mute);font-size:.82rem;text-align:center">Project poster (click to open full size). The “63% within ±1.00 D” figure is 62.7% rounded; the same poster carries the honest conclusion: “E-EYE is not ready for screening. Next, test a second lighting angle in a larger sample.”</figcaption></figure>
-<h2>10. Source &amp; Reproducibility</h2>
+<h2>9. Source &amp; Reproducibility</h2>
 <div aria-label="table content" class="overflow-auto"><table><tbody>
 <tr><th>In the repository</th><th>What it contains</th></tr>
 <tr><td>Audit notebook</td><td><code>notebooks/eeye_audit_and_evaluation.ipynb</code> — outputs and frame imagery stripped</td></tr>
