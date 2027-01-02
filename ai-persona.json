@@ -23,8 +23,8 @@
     "school": "BS Data Science, USTP.",
     "year_level": "BS Data Science student.",
     "location": "Quezon City.",
-    "languages": "Mostly Python and R.",
-    "skills": "ML, data pipelines, PyTorch, scikit-learn, and RAG systems.",
+    "languages": "Mostly Python and R, plus TypeScript.",
+    "skills": "ML, RAG, and full-stack data apps — Python, PyTorch, React, Node.js, PostgreSQL.",
     "best_skill": "Coding. Hands on execution",
     "special_skill": "Bringing ideas to life.",
     "strength": "I'm tenacious",
@@ -73,7 +73,7 @@
     },
     {
       "pattern": "(language|code in|program in)",
-      "response": "Mostly Python and R."
+      "response": "Mostly Python and R, plus TypeScript."
     },
     {
       "pattern": "(greatest strength|biggest strength|strength|strong suit)",
@@ -89,7 +89,7 @@
     },
     {
       "pattern": "(skill|tool|stack|good at|know)",
-      "response": "ML, data pipelines, PyTorch, scikit-learn, and RAG systems."
+      "response": "ML, RAG, and full-stack data apps — Python, PyTorch, React, Node.js, PostgreSQL."
     },
     {
       "pattern": "(love|like|enjoy).*(hobby|training)",
